@@ -2,7 +2,7 @@
     <div class="bg-indigo-300 min-h-screen flex items-center justify-center">
 
         <form class="max-w-md mx-auto mt-8 p-6 bg-black rounded-lg shadow-md space-y-6 text-white" @submit.prevent="register">
-            <h1 class="text-3xl font-bold text-center text-white   mb-6"> Login </h1>
+            <h1 class="text-3xl font-bold text-center text-white   mb-6"> Register </h1>
 
             <div class="flex flex-col ">
                 <label for="username" class="mb-2 text-sm font-medium text-white">Username:</label>
@@ -50,7 +50,7 @@
             <router-link to="/login" class="text-blue-400 hover:underline">Login</router-link>
         </p>
 
-        <p v-if="error" class="text-white text-center">{{ error }}</p>
+        <p v-if="error" class="text-white text-center capitalize ">{{ error }}</p>
 
         </form>
         
@@ -84,7 +84,9 @@ export default{
                     username: this.username,
                     email: this.email,
                     password: this.password
-                }, {
+                }, 
+                
+                {
                     headers: {
                     'x-api-key': 'reqres-free-v1'
                     }
@@ -92,11 +94,17 @@ export default{
 
                 //save token
                 localStorage.setItem('token',res.data.token)
+
                 //redirect to dashboard
                 this.$router.push('/dashboard');
-            } catch (error) {
-                const err = error.response.data.error;
-                this.error = err;
+
+            } catch (err) {
+                    if (err.response && err.response.data && err.response.data.error) {
+                        this.error = err.response.data.error;
+                    } else {
+                        // Fallback for other types of errors (e.g., network issues)
+                        this.error = 'An unexpected error occurred.';
+                    }
 
             } finally{
                 this.loading = false;

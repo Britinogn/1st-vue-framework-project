@@ -4,6 +4,7 @@
             <div class=" text-white font-bold text-xl  ">
                  <router-link to="/">My App</router-link>
             </div>
+
             <ul class="flex space-x-4">
                 <li>
                     <router-link to="/"  class="text-gray-300 hover:text-white  ">Home</router-link>
@@ -15,7 +16,7 @@
                     </button>
                 </div>
 
-                <div v-else>
+                <div v-else class="flex space-x-5">
                     <li>
                         <router-link to="/register"  class="text-gray-300 hover:text-white  ">Register</router-link>
                     </li>
@@ -36,13 +37,14 @@ export default{
     computed:{
         isLoggedin(){
             //check if the user  is logged In
-            return !! localStorage.getItem('token')
+            return !! localStorage.getItem('token');
         }
     },
 
     methods: {
         logout(){
-            //remove 
+            // Remove the token from localStorage to log out the user
+            localStorage.removeItem('token');
             return !! localStorage.removeItem('token');
             this.$router.push('/login')
         }

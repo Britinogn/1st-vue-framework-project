@@ -5,6 +5,7 @@ import Home from '../views/index.vue'
 import Dashboard from '../views/dashboard.vue'
 import Register from '../views/register.vue'
 import Login from '../views/login.vue'
+import UserEdit from '../views/useredit.vue'
 
 
 
@@ -31,6 +32,12 @@ const routes = [
         path: '/login', 
         name: 'Login',
         component: Login
+    },
+    {
+        path: '/users/:id/edit', 
+        name: 'UserEdit',
+        component: UserEdit,
+        meta:{requiresAuth: true}
     },
 ];
 

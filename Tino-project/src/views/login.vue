@@ -88,10 +88,12 @@ export default{
 
                 //redirect to dashboard
                 this.$router.push('/dashboard');
+                this.$toast.success('Login Successful!');
                 
             } catch (error) {
                 const err = error.response.data.error;
                 this.error = err;
+                this.$toast.error('Login Failed!');
 
             } finally{
                 this.loading = false;

@@ -3,7 +3,7 @@
         
    
         <form @submit.prevent="updateUser" class="space-y-4 shadow-md rounded ">
-            <h class="mb-4 text-2xl font-bold text-center">Edit User</h>
+            <h1 class="mb-4 text-2xl font-bold text-center">Edit User</h1>
             
             <div>
                 <label class="block text-sm font-medium ">First Name</label>

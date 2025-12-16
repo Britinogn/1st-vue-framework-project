@@ -37,20 +37,20 @@
                 />
             </div>
 
-        <button
-            type="submit"
-            class="w-full cursor-pointer py-2 px-4 bg-green-700  hover:bg-blue-700 text-white  font-semibold rounded transition duration-200"
-        > 
-            <span v-if="loading">Registering.....</span>
-            <span v-else>Register</span>
-        </button>
+            <button
+                type="submit"
+                class="w-full cursor-pointer py-2 px-4 bg-green-700  hover:bg-blue-700 text-white  font-semibold rounded transition duration-200"
+            > 
+                <span v-if="loading">Registering.....</span>
+                <span v-else>Register</span>
+            </button>
 
-        <p class="text-center mt-4 text-sm">
-            Already have an account?
-            <router-link to="/login" class="text-blue-400 hover:underline">Login</router-link>
-        </p>
+            <p class="text-center mt-4 text-sm">
+                Already have an account?
+                <router-link to="/login" class="text-blue-400 hover:underline">Login</router-link>
+            </p>
 
-        <p v-if="error" class="text-white text-center capitalize ">{{ error }}</p>
+            <p v-if="error" class="text-white text-center capitalize ">{{ error }}</p>
 
         </form>
         
